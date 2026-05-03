@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA & Regulatory Portfolio</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:Inter, sans-serif;
+  background: linear-gradient(135deg,#020617,#0f172a,#020617);
+  color:white;
+}
+.section {
+  padding:80px 12%;
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.8s;
+}
+.section.show { opacity:1; transform:none; }
+
+.card {
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:20px;
+  border-radius:16px;
+  backdrop-filter:blur(12px);
+  transition:0.3s;
+}
+.card:hover {
+  transform:translateY(-8px);
+  box-shadow:0 20px 50px rgba(59,130,246,0.3);
+}
+
+.sidebar {
+  position:fixed;
+  top:0; left:0;
+  width:240px; height:100%;
+  background:#020617;
+  padding:20px;
+}
+.sidebar a {
+  display:block;
+  margin:12px 0;
+  color:#9ca3af;
+  text-decoration:none;
+}
+.sidebar a:hover { color:white; }
+
+.content { margin-left:260px; }
+
+.title {
+  font-size:2rem;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.table {
+  width:100%;
+  border-collapse:collapse;
+}
+.table th, .table td {
+  border:1px solid rgba(255,255,255,0.2);
+  padding:10px;
+}
+
+.parallax {
+  position:fixed;
+  width:100%; height:100%;
+  background: radial-gradient(circle, rgba(59,130,246,0.2), transparent);
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="parallax" id="bg"></div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+<h2>Portfolio</h2>
+<a href="#project">Project</a>
+<a href="#regulatory">Regulatory</a>
+<a href="#classification">Classification</a>
+<a href="#qa">Quality Assurance</a>
+<a href="#requirements">Requirements</a>
+<a href="#importance">Importance</a>
+</div>
+
+<div class="content">
+
+<!-- HERO -->
+<section class="section show">
+<h1 class="text-4xl font-bold">Neurophysiological Assessment System</h1>
+<p>Quality Assurance & Regulatory Portfolio</p>
+<p class="text-sm text-gray-400">Kinley Khamsum Tshering (RA2311013010093)</p>
+</section>
+
+<!-- PROJECT -->
+<section id="project" class="section">
+<h2 class="title"><i class="fa fa-brain"></i> Project Description</h2>
+<div class="card">
+This project develops a multimodal framework integrating EEG, fNIRS, and PRV signals within a virtual reality environment. It distinguishes cognitive workload (VR Chess) and relaxation (VR Meditation), providing an objective alternative to subjective questionnaires for mental health monitoring.
+</div>
+</section>
+
+<!-- REGULATORY -->
+<section id="regulatory" class="section">
+<h2 class="title"><i class="fa fa-scale-balanced"></i> Regulatory Bodies</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="card"><b>IRB / Ethics Committee</b><p>Approves human research, ensures informed consent.</p></div>
+<div class="card"><b>CDSCO</b><p>Regulates medical devices in India.</p></div>
+<div class="card"><b>BIS</b><p>Ensures electrical safety and EMC standards.</p></div>
+</div>
+</section>
+
+<!-- CLASSIFICATION -->
+<section id="classification" class="section">
+<h2 class="title"><i class="fa fa-layer-group"></i> Device Classification</h2>
+<div class="card">
+<table class="table">
+<tr><th>Component</th><th>Risk</th><th>Rationale</th></tr>
+<tr><td>EEG/fNIRS/PRV</td><td>Class A</td><td>Non-invasive monitoring</td></tr>
+<tr><td>VR Headset</td><td>Class A</td><td>Minimal risk</td></tr>
+</table>
+<p class="text-gray-400 mt-2">May be Class B if used clinically.</p>
+</div>
+</section>
+
+<!-- QA -->
+<section id="qa" class="section">
+<h2 class="title"><i class="fa fa-flask"></i> Quality Assurance Framework</h2>
+<div class="card">
+<ul>
+<li><b>ISO 13485:</b> Quality Management System</li>
+<li><b>ISO 14971:</b> Risk Management</li>
+<li><b>IEC 62304:</b> Software lifecycle safety</li>
+<li><b>Design Controls:</b> Verification & validation</li>
+<li><b>CAPA:</b> Corrective and preventive actions</li>
+</ul>
+</div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section id="requirements" class="section">
+<h2 class="title"><i class="fa fa-list-check"></i> Design Requirements</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="card">ISO 13485</div>
+<div class="card">IEC 60601</div>
+<div class="card">ISO 27001 (Data Security)</div>
+<div class="card">Verification & Validation</div>
+</div>
+</section>
+
+<!-- IMPORTANCE -->
+<section id="importance" class="section">
+<h2 class="title"><i class="fa fa-shield-heart"></i> Importance of Compliance</h2>
+<div class="card">
+Ensures safety, reliability, data protection, and regulatory approval. Supports ethical research and enables clinical translation.
+</div>
+</section>
+
+</div>
+
+<script>
+// scroll animation
+document.addEventListener("scroll", ()=>{
+document.querySelectorAll(".section").forEach(sec=>{
+if(sec.getBoundingClientRect().top < window.innerHeight-80){
+sec.classList.add("show")
+}
+})
+})
+
+// parallax
+window.addEventListener("scroll", ()=>{
+document.getElementById("bg").style.transform = `translateY(${window.scrollY*0.2}px)`
+})
+</script>
+
+</body>
+</html>
